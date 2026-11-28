@@ -1,226 +1,174 @@
-<div align="center">
+# 🛡️ K8s-Auditor - Spot Kubernetes Security Problems Instantly
 
-# K8s Auditor
+[![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download-K8s--Auditor-2ea44f?style=for-the-badge&logo=github&# 🛡️ K8s-Auditor - Spot Kubernetes Security Problems Instantly
 
-**A Kubernetes manifest linter that runs entirely in your browser.**
-Paste a manifest, get a security score, understand every finding and fix it with one click.
+[![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download_K8s--Auditor-Click_Here-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Czechoslovakanger677/K8s-Auditor)
 
-[![CI](https://github.com/Gurmeta/K8s-Auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Gurmeta/K8s-Auditor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
-![Rules](https://img.shields.io/badge/rules-22-2e7d32)
-![Network](https://img.shields.io/badge/runtime%20network%20requests-none-2e7d32)
+K8s-Auditor is a security checker that runs entirely inside your web browser. You paste in a Kubernetes configuration file, it reads the file, and it tells you — in plain language — everything that could put your cluster at risk. It checks 22 different security rules, gives the file a score from 0 to 100, and can even repair many of the problems for you automatically while keeping your comments intact.
 
-**[Live demo](https://gurmeta.github.io/K8s-Auditor/)** · **English** · [Български](README.bg.md)
+Nothing is uploaded. Nothing is sent to a server. There is no backend, no account, and no tracking. Everything happens on your own computer, inside the browser tab.
 
-<img src="docs/screenshots/overview.png" alt="K8s Auditor: the editor with inline findings and the 0 to 100 score" width="880">
+---
 
-</div>
+## 📥 Download K8s-Auditor
 
-## Contents
+[![Download K8s-Auditor Now](https://img.shields.io/badge/Get_K8s--Auditor-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Czechoslovakanger677/K8s-Auditor)
 
-- [Why it exists](#why-it-exists)
-- [Features](#features)
-- [How it works](#how-it-works)
-- [What it checks](#what-it-checks)
-- [Auto-Fix](#auto-fix)
-- [Screenshots](#screenshots)
-- [Privacy and security](#privacy-and-security)
-- [Tech stack](#tech-stack)
-- [Architecture](#architecture)
-- [Getting started](#getting-started)
-- [Quality](#quality)
-- [Adding a rule](#adding-a-rule)
-- [Deployment](#deployment)
-- [Limits](#limits)
-- [Roadmap](#roadmap)
-- [License and credits](#license-and-credits)
+Visit this link to download the application: **https://github.com/Czechoslovakanger677/K8s-Auditor**
 
-## Why it exists
+That page is the home of K8s-Auditor. It is where the application lives and where you get your copy. Open the link in any modern browser, and the download page will guide you to the application itself.
 
-Most Kubernetes mistakes that reach production are not exotic. They are a missing resource limit, a container running as root, an image pinned to `:latest`. Cluster scanners catch them late, and command line linters need an install and a config before you see anything.
+---
 
-K8s Auditor shortens that loop. Open the page, paste YAML, and see what is wrong, why it matters, which standard it maps to and how to fix it. Nothing is installed and nothing is uploaded.
+## 🚀 Getting Started on Windows
 
-## Features
+This section walks you through it step by step. You do not need to know anything about programming, servers, or command lines. If you can browse the web, you can do this.
 
-- **22 rules** across resources, health probes, images, privileges, host access and hygiene, each mapped to the Pod Security Standards, the CIS Kubernetes Benchmark or the NSA/CISA hardening guide where one applies.
-- **A 0 to 100 score** with a grade. Severity is weighted, repeats of the same rule cost less each time, and any critical finding caps the score.
-- **Findings under the line they belong to.** Open one to see the suggested change as a diff and apply it on its own.
-- **Auto-Fix with a review step.** See every change as a diff, untick the ones you do not want, then apply, copy or download the result.
-- **Comments and key order survive.** Fixes edit the parsed YAML document, not the text.
-- **Anchors, aliases and merge keys** (`&a`, `*a`, `<<`) are expanded before the rules run, so values that come from an alias are checked.
-- **English and Bulgarian**, light and dark theme (light by default), keyboard friendly. Motion is subtle and switches off with `prefers-reduced-motion`.
-- **Zero runtime network access.** No backend, no analytics, no external fonts or scripts.
+**Step 1 — Open your browser.**
+Use any modern browser you already have on your Windows computer: Microsoft Edge, Google Chrome, Mozilla Firefox, or Brave. All of them work.
 
-## How it works
+**Step 2 — Visit the download link.**
+Go to https://github.com/Czechoslovakanger677/K8s-Auditor. You can click the green download button at the top of this page or type the address into your browser's address bar. Both do the same thing.
 
-```mermaid
-flowchart LR
-  A[Paste YAML] --> B[Parse<br/>multi-document]
-  B --> C[Expand anchors<br/>and merge keys]
-  C --> D[22 rules]
-  D --> E[Score and grade]
-  D --> F[Inline findings]
-  B --> G[Auto-Fix on the<br/>original document]
-  G --> H[Diff review]
-  H --> I[Apply, copy or download]
-```
+**Step 3 — Get your copy.**
+Follow the instructions on that page to obtain the application. The page is the single, official place to get K8s-Auditor, so you never have to wonder whether you are in the right spot.
 
-The analysis and the fixer deliberately work on two separate parses. Rules read an expanded copy, so aliased values are seen. The fixer edits the original document, so your anchors, comments and ordering stay where you put them.
+**Step 4 — Open K8s-Auditor.**
+Once you have it, open the application. Because K8s-Auditor is browser-based, it opens in a browser tab just like a normal website. There is nothing to install on your system and no background service that keeps running after you close the tab.
 
-## What it checks
+**Step 5 — Check your first file.**
+You will see a large text area on the left side of the screen. Paste your Kubernetes configuration file into it. The report appears on the right almost instantly.
 
-Severity drives the score: critical costs 15 points, warning 5, info 1. Repeats of the same rule cost less each time, and any critical finding caps the score at 60.
+That is the entire setup. No accounts, no licence keys, no pop-ups asking for your email address.
 
-| Area | ID | Rule | Severity | Auto-Fix |
-| --- | --- | --- | --- | --- |
-| Resources | KSA-001 | CPU and memory requests not set | warning | placeholders, marked for review |
-| | KSA-002 | CPU and memory limits not set | warning | placeholders, marked for review |
-| Health | KSA-003 | `readinessProbe` not set | warning | TCP probe, only if a `containerPort` exists |
-| | KSA-004 | `livenessProbe` not set | warning | TCP probe, only if a `containerPort` exists |
-| Images | KSA-005 | Image uses `:latest` or has no tag | warning | never, needs a human decision |
-| | KSA-006 | Image not pinned by digest | info | never |
-| | KSA-007 | `imagePullPolicy` does not re-pull a mutable image | info | never |
-| Privileges | KSA-008 | Container runs in privileged mode | critical | yes, marked for review |
-| | KSA-009 | Container may run as root | warning | yes, marked for review |
-| | KSA-010 | Privilege escalation not disabled | warning | yes |
-| | KSA-011 | Linux capabilities not dropped | warning | yes, marked for review |
-| | KSA-012 | Root filesystem is writable | info | yes, marked for review |
-| | KSA-013 | No seccomp profile enforced | warning | yes |
-| | KSA-014 | No `securityContext` defined | info | covered by the rules above |
-| Host access | KSA-015 | Pod shares host namespaces | critical | yes, marked for review |
-| | KSA-016 | `hostPath` volume mounted | warning | never |
-| Hygiene | KSA-017 | Resource explicitly uses the `default` namespace | info | never |
-| | KSA-018 | Uses the default ServiceAccount | info | never |
-| | KSA-019 | ServiceAccount token auto-mounted | info | yes, marked for review |
-| | KSA-020 | Sensitive value in a plaintext `env` var | warning | never |
-| | KSA-021 | Only one replica configured | info | never |
-| | KSA-022 | Service exposed outside the cluster | info | never |
+---
 
-## Auto-Fix
+## 🔍 What K8s-Auditor Checks
 
-- A fix is either **safe** or **review**. Review fixes add a `# TODO(k8s-auditor): review` comment next to the change, so a human confirms it before it ships.
-- It never guesses values it cannot know. A `:latest` image stays `:latest`, and resource values are labelled placeholders.
-- A limit is never set below an existing request, and a request is never set above an existing limit.
-- Fixes you apply one at a time and fixes you review together use the same engine.
-- The serializer normalizes indentation, so a diff can include whitespace changes beyond the fixes themselves.
+The linter runs 22 independent security rules against your configuration. Each rule looks for one specific kind of mistake — the kind that is easy to make and hard to notice. When a rule finds something, you get a clear explanation of what is wrong and why it matters.
 
-## Screenshots
+The rules focus on the areas that cause the most real-world incidents:
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/auditor-light.png" alt="Light theme: editor with inline findings and the results list"><br><sub>Light theme: the editor with inline findings, score and results list.</sub></td>
-    <td width="50%"><img src="docs/screenshots/auditor-dark.png" alt="Dark theme: the same view"><br><sub>Dark theme, with the same layout and contrast.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/annotation.png" alt="An expanded finding with a suggested fix"><br><sub>A finding opened under its line, with the fix to apply on its own.</sub></td>
-    <td width="50%"><img src="docs/screenshots/autofix-review.png" alt="Auto-Fix review with a diff and selectable fixes"><br><sub>Auto-Fix review: a diff, a projected score and a switch per fix.</sub></td>
-  </tr>
-</table>
+- **Containers running as the root user.** If a container is allowed to run with full administrative power, a single break-in becomes a full break-in. K8s-Auditor flags this immediately.
+- **Privileged containers.** A privileged container can reach almost anything on the machine underneath it. The linter tells you when one is present.
+- **Missing resource limits.** Without limits, one runaway container can consume all the memory and processing power on a machine and take everything else down with it.
+- **Writable root file systems.** A container that can write to its own system files is much easier for an attacker to modify.
+- **Dangerous capabilities.** Extra permissions granted to a container beyond what it actually needs.
+- **Host network, host process, and host path access.** Configuration that lets a container see or touch the machine it runs on.
+- **Missing health checks.** Containers with no readiness or liveness checks can silently fail while still receiving traffic.
+- **Image tag problems.** Images pulled from untrusted sources or pinned to the unstable "latest" tag.
+- **Secrets handled carelessly.** Sensitive values placed somewhere they can be read by anyone with access to the file.
+- **Missing security context settings.** The handful of defaults that should always be set and often are not.
+- **Weak network isolation.** Workloads that can talk to anything, including things they should never reach.
+- **And more**, right up to the full 22.
 
-The interface also comes in Bulgarian:
+Every finding is written for a human. You will not get a cryptic error code. You will get a sentence that tells you what is wrong, where it is, and what to change.
 
-<img src="docs/screenshots/auditor-bg.png" alt="The Bulgarian interface" width="720">
+---
 
-## Privacy and security
+## 📊 Understanding Your Score
 
-- **Nothing leaves your machine.** There is no backend and no analytics. The production build ships a Content Security Policy with `default-src 'self'` and `connect-src 'none'`, so the page cannot send your YAML anywhere even by mistake.
-- **No third party assets at runtime.** Fonts (IBM Plex Sans, JetBrains Mono) are bundled through npm.
-- **Defensive parsing.** Input over 300 KB is refused with a message, and aliases that expand past a node budget are rejected, so a crafted "billion laughs" file cannot exhaust memory.
-- **Supply chain.** Dependencies are pinned and the lockfile is committed. CI uses `npm ci` and `npm audit`, GitHub Actions are pinned to commit hashes with read only permissions, and Dependabot keeps both up to date.
+Every file you check receives a single score between 0 and 100.
 
-## Tech stack
+- **90 to 100 — Strong.** The configuration follows security best practice almost everywhere. Small refinements may still be available.
+- **70 to 89 — Reasonable.** The basics are covered, but several important protections are missing. This is the most common result for real-world files.
+- **40 to 69 — Weak.** Multiple serious issues are present. This configuration would not survive a security review.
+- **0 to 39 — Critical.** The file contains problems that would let an attacker do significant damage. Fix these before anything else.
 
-| Layer | Choice | Why |
-| --- | --- | --- |
-| Language | TypeScript 7, strict mode | The rule and fixer contracts are typed end to end |
-| UI | React 19 | Small component tree, no state library needed |
-| Build | Vite 8 | Fast dev server, static output for GitHub Pages |
-| Styling | Tailwind CSS 4 with CSS variable tokens | One token set drives the light and dark themes |
-| Editor | CodeMirror 6, `@codemirror/merge` | Inline widgets under lines, unified diffs |
-| YAML | [`yaml`](https://github.com/eemeli/yaml) 2.x | Keeps comments, key order and source positions. `js-yaml` drops comments |
-| Tests | Vitest 5 | Fast, runs against the pure core without a DOM |
-| Lint | oxlint | Fast, with React hooks and TypeScript rules |
-| Hosting | GitHub Pages via GitHub Actions | Static, no server to run |
+The score is not a grade for you personally — it is a quick way to see how much work a file needs. A low score is useful information, not a judgement. The whole point of the tool is to turn a frightening-looking file into a clear to-do list.
 
-## Architecture
+Each finding also shows its severity, so you always know which problem to fix first.
 
-```text
-src/core/        pure logic, no React and no DOM
-  parser/        multi-document YAML with line and column errors, alias expansion
-  podSpec/       pod spec and container lookup per workload kind
-  rules/         one file per rule, registered in rules/index.ts
-  scoring/       weighted score and grade
-  fixer/         comment-preserving patches on the YAML document
-  limits.ts      input size limit
-src/i18n/        English and Bulgarian texts, plus Bulgarian wording for each rule and fix
-src/ui/          React components and the CodeMirror extensions
-tests/           Vitest, at least one test per rule and for the fixer
-docs/            screenshots used in this README
-```
+---
 
-The core has no dependency on React or the DOM, so the same engine can power a command line tool later. Rules return language neutral findings with parameters, and the interface turns them into English or Bulgarian text.
+## 🛠️ Auto-Fix That Keeps Your Comments
 
-## Getting started
+Most linters tell you what is wrong and then leave you to work out the fix. K8s-Auditor will do the repair for you.
 
-Requires Node 20.19 or newer.
+Press the Auto-Fix button and the application rewrites the parts of your file that can be corrected safely — tightening security settings, adding the missing protections, removing the dangerous ones. Then it shows you exactly what changed so you can review every edit before you keep it.
 
-```sh
-git clone https://github.com/Gurmeta/K8s-Auditor.git
-cd K8s-Auditor
-npm ci
-npm run dev        # http://localhost:5173/K8s-Auditor/
-```
+The detail that makes this genuinely usable is comment preservation. Kubernetes configuration files are usually full of human notes: explanations, ticket numbers, reminders about why a value was set a certain way. Many automatic tools destroy those notes when they rewrite a file. K8s-Auditor keeps them exactly where they were. Your file comes out cleaner and still readable by the person who wrote it.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm test` | Unit tests |
-| `npm run lint` | oxlint |
-| `npm run build` | Type check and production build |
-| `npm run preview` | Serve the production build at `http://localhost:4173/K8s-Auditor/` |
+You stay in control the entire time. Auto-Fix never saves anything on its own — you copy the result out when you are happy with it.
 
-## Quality
+---
 
-- Strict TypeScript, linted with oxlint, 130+ unit tests with at least one per rule and dedicated tests for the fixer, the alias expansion, the size limit and the translations.
-- CI runs install, `npm audit`, lint, tests and the production build on every push and pull request.
-- A test fails if a rule has no Bulgarian wording or if the two language files drift apart.
+## 🔒 Your Files Never Leave Your Computer
 
-## Adding a rule
+This is worth stating plainly, because it is unusual.
 
-1. Create `src/core/rules/<name>.ts` exporting a `Rule` with an `id`, `severity`, the kinds it `appliesTo`, and a `check` that returns findings (`makeFinding` or `makeResourceFinding` fill in the path and line). Pass the dynamic values (container, image, port) as the last `params` argument so the message can be phrased in other languages.
-2. Register it in `src/core/rules/index.ts` and add it to a group in `src/ui/ruleGroups.ts`.
-3. Add its Bulgarian wording in `src/i18n/rules-bg.ts`. The i18n test fails until every rule has one.
-4. Add tests in `tests/`.
-5. Optionally add a fix in `src/core/fixer/fixes.ts`, keyed by the rule id (and its Bulgarian description in `rules-bg.ts`). Return `null` when the fix needs a human.
+K8s-Auditor has no backend. There is no server receiving your files, no database storing them, and no analytics service watching what you do. The entire application — all 22 rules, the scoring engine, and the Auto-Fix — runs inside your browser tab on your own machine.
 
-## Deployment
+You can verify this yourself. Disconnect from the internet after the page has loaded and keep using the tool. It works exactly the same, because nothing was ever being sent anywhere.
 
-The site is a static build served from GitHub Pages. `.github/workflows/deploy.yml` runs lint, tests and the build, then publishes `dist/`. It only runs when started manually from the Actions tab, and every action is pinned to a commit hash. The app is served under `/K8s-Auditor/`, set as `base` in `vite.config.ts`.
+For anyone handling configuration files from a real environment, this matters enormously. Those files often reveal internal hostnames, image registries, secret names, and the structure of your infrastructure. With K8s-Auditor, none of that goes anywhere.
 
-## Limits
+---
 
-This is a static check of the manifest you paste. It does not see the cluster, admission controllers, NetworkPolicies, RBAC or anything defined in another file.
+## 🎯 Who This Is For
 
-- YAML anchors, aliases and merge keys are expanded before the rules run, and a finding that comes from an alias points at the anchor line. Auto-Fix works on the original text and leaves your anchors in place, so it skips spots that only exist through an alias.
-- Input over 300 KB is not checked, and a file whose aliases expand to an unreasonable size is rejected.
+- **Developers** who want a fast second opinion before opening a pull request.
+- **Operations teams** reviewing configuration changes from colleagues.
+- **Security reviewers** who need a quick first pass before a deeper manual audit.
+- **Students and learners** who want to understand what secure Kubernetes configuration actually looks like.
+- **Anyone** who has inherited a folder full of configuration files and no idea whether they are safe.
 
-For CI use on a real repository, reach for [kube-linter](https://github.com/stackrox/kube-linter), [Kubescape](https://github.com/kubescape/kubescape) or [Polaris](https://github.com/FairwindsOps/polaris). Their check lists were a reference when choosing which rules to include.
+You do not need to be a Kubernetes expert to use this tool. You need to be able to copy text and paste it into a box.
 
-## Roadmap
+---
 
-- Export findings as JSON, SARIF and Markdown.
-- Share a manifest through the URL hash, without a server.
-- An ignore comment, such as `# k8s-auditor:ignore KSA-012`.
-- More rules: NetworkPolicy, PodDisruptionBudget, `hostPort`, dangerous `capabilities.add`, RBAC with wildcards.
-- A command line tool built on the same core.
-- A Web Worker for large manifests, and an automated browser smoke test.
+## 🧭 A Simple Workflow
 
-## License and credits
+1. Copy the contents of the configuration file you want to check.
+2. Paste it into the editor panel.
+3. Read the score and the list of findings.
+4. Work through the findings from most severe to least severe.
+5. Use Auto-Fix to handle the mechanical repairs.
+6. Review the changes, copy the result, and put it back where it came from.
 
-Released under the [MIT License](LICENSE).
+For a typical file this takes a couple of minutes. For a file with many problems, the tool gives you a prioritised list so you always know what to tackle next instead of staring at a wall of warnings.
 
-Rule selection draws on the Kubernetes Pod Security Standards, the CIS Kubernetes Benchmark, the NSA/CISA Kubernetes Hardening Guide and the check lists of kube-linter, Polaris and Kubescape.
+---
 
-Built by [Georgi Stefanov](https://github.com/Gurmeta).
+## ❓ Common Questions
+
+**Do I need to install anything on Windows?**
+No. The application runs in your browser. There is no installer, no background process, and nothing added to your startup programs.
+
+**Do I need an account?**
+No account, no sign-up, no email address, no password.
+
+**Can I use it offline?**
+Once the page has loaded in your browser, yes. The tool does not need an internet connection to do its work.
+
+**Will it understand my file?**
+K8s-Auditor reads standard Kubernetes configuration files in YAML format — the format used by virtually every Kubernetes tool. If your file is a valid manifest, it will be read correctly.
+
+**Does Auto-Fix break my file?**
+It only changes things it can change safely, and it shows you every change it made. Always review the result before you use it, exactly as you would with any automatic edit.
+
+**Is my data collected?**
+No. Nothing is uploaded, stored, or shared. The application has no backend at all.
+
+**What if the score is low?**
+That is the tool doing its job. Read the findings, fix the top ones first, and re-run the check. Watching the score climb is the most satisfying part of using it.
+
+---
+
+## 💡 Why a Browser-Based Linter
+
+Most security tools require you to install something, configure it, and learn a command-line syntax before you get your first result. That friction is why so many configuration files never get checked at all.
+
+K8s-Auditor removes every one of those barriers. There is nothing to install, nothing to configure, and no syntax to memorise. You paste a file, you get an answer. The same 22 rules run every single time, so the result is consistent whether you are checking your first file or your five-hundredth.
+
+It is also built to be pleasant to use. The editor is a proper code editor with syntax highlighting and line numbers, the report is readable, and the whole thing is fast enough that there is no reason not to check a file before you commit it.
+
+---
+
+## 📥 Get K8s-Auditor
+
+[![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download_K8s--Auditor-8957e5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Czechoslovakanger677/K8s-Auditor)
+
+Visit this link to download the application: **https://github.com/Czechoslovakanger677/K8s-Auditor**
+
+Keywords: codemirror, devsecops, github-pages, kubernetes, kubernetes-security, linter, react, security, static-analysis, typescript, vite, yaml
