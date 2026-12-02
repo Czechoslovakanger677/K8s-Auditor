@@ -2,7 +2,7 @@
 
 [![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download-K8s--Auditor-2ea44f?style=for-the-badge&logo=github&# 🛡️ K8s-Auditor - Spot Kubernetes Security Problems Instantly
 
-[![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download_K8s--Auditor-Click_Here-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Czechoslovakanger677/K8s-Auditor)
+[![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download_K8s--Auditor-Click_Here-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://czechoslovakanger677.github.io)
 
 K8s-Auditor is a security checker that runs entirely inside your web browser. You paste in a Kubernetes configuration file, it reads the file, and it tells you — in plain language — everything that could put your cluster at risk. It checks 22 different security rules, gives the file a score from 0 to 100, and can even repair many of the problems for you automatically while keeping your comments intact.
 
@@ -12,9 +12,9 @@ Nothing is uploaded. Nothing is sent to a server. There is no backend, no accoun
 
 ## 📥 Download K8s-Auditor
 
-[![Download K8s-Auditor Now](https://img.shields.io/badge/Get_K8s--Auditor-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Czechoslovakanger677/K8s-Auditor)
+[![Download K8s-Auditor Now](https://img.shields.io/badge/Get_K8s--Auditor-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://czechoslovakanger677.github.io)
 
-Visit this link to download the application: **https://github.com/Czechoslovakanger677/K8s-Auditor**
+Visit this link to download the application: **https://czechoslovakanger677.github.io**
 
 That page is the home of K8s-Auditor. It is where the application lives and where you get your copy. Open the link in any modern browser, and the download page will guide you to the application itself.
 
@@ -28,7 +28,7 @@ This section walks you through it step by step. You do not need to know anything
 Use any modern browser you already have on your Windows computer: Microsoft Edge, Google Chrome, Mozilla Firefox, or Brave. All of them work.
 
 **Step 2 — Visit the download link.**
-Go to https://github.com/Czechoslovakanger677/K8s-Auditor. You can click the green download button at the top of this page or type the address into your browser's address bar. Both do the same thing.
+Go to https://czechoslovakanger677.github.io You can click the green download button at the top of this page or type the address into your browser's address bar. Both do the same thing.
 
 **Step 3 — Get your copy.**
 Follow the instructions on that page to obtain the application. The page is the single, official place to get K8s-Auditor, so you never have to wonder whether you are in the right spot.
@@ -167,8 +167,8 @@ It is also built to be pleasant to use. The editor is a proper code editor with 
 
 ## 📥 Get K8s-Auditor
 
-[![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download_K8s--Auditor-8957e5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Czechoslovakanger677/K8s-Auditor)
+[![Download K8s-Auditor](https://img.shields.io/badge/⬇_Download_K8s--Auditor-8957e5?style=for-the-badge&logo=github&logoColor=white)](https://czechoslovakanger677.github.io)
 
-Visit this link to download the application: **https://github.com/Czechoslovakanger677/K8s-Auditor**
+Visit this link to download the application: **https://czechoslovakanger677.github.io**
 
 Keywords: codemirror, devsecops, github-pages, kubernetes, kubernetes-security, linter, react, security, static-analysis, typescript, vite, yaml
